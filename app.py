@@ -177,6 +177,7 @@ def create_app(config=None):
     def order_detail(oid):
         if not 1 <= oid <= 2147483647:
             abort(404)
+        # The order ID and user ID are bound as parameters.
         row = get_db().execute('SELECT * FROM orders WHERE id = ? AND user_id = ?',
                                (oid, g.user['id'])).fetchone()
         if row is None:
